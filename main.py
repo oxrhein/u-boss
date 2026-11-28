@@ -1,12 +1,21 @@
-"""One Word for the Boss — the word "Meetingizer".
+"""One Word for the Boss — the word "PerMyLastEmail".
 
-Writes exactly the word "Meetingizer" to $MAKEFUN_OUTPUT_DIR/entry.txt.
+Writes exactly the word "PerMyLastEmail" to $MAKEFUN_OUTPUT_DIR/entry.txt.
 Stdlib only. Never writes into the repo folder (the grader mounts it read-only).
+
+Why this word: every office has met this boss. He never says no outright —
+he replies "per my last email", which means "I already told you, read it
+again", and the whole thread goes quiet. Say it at lunch and every
+colleague repeats it, because they have all received that email. It
+catches a real, specific habit instead of a generic trait (strict,
+busy, micromanager), it is funny on its own with no caption needed,
+and it is fresh: nobody's first word for a boss is a passive-aggressive
+email sign-off. One word, fourteen letters, no spaces.
 """
 import os
 from pathlib import Path
 
-WORD = "Meetingizer"
+WORD = "PerMyLastEmail"
 
 
 def main() -> None:

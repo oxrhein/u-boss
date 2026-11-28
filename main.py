@@ -32,6 +32,10 @@ def main() -> None:
     # Byte-exact read-back: fail hard unless the file holds exactly the word.
     if entry.read_bytes() != WORD.encode("utf-8"):
         raise SystemExit("entry.txt does not contain exactly the word")
+    # Size must match the word exactly, and the file must not end with
+    # a newline: no trailing newline, no BOM, no padding.
+    assert entry.stat().st_size == len(WORD.encode("utf-8")), "entry.txt size mismatch"
+    assert not entry.read_bytes().endswith(b"\n"), "entry.txt must not end with a newline"
 
 
 if __name__ == "__main__":
